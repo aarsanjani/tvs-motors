@@ -1033,4 +1033,41 @@ body {
     box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
 }
 
+/* Voice Input Microphone Button */
+.btn-voice {
+    background: hsla(222, 24%, 12%, 0.9);
+    border: 1px solid var(--border-glass);
+    border-radius: 10px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-cyan);
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-voice:hover {
+    background: hsla(217, 91%, 60%, 0.2);
+    border-color: var(--accent-blue);
+    color: #fff;
+    transform: scale(1.05);
+}
+
+.btn-voice.recording-active {
+    background: hsla(355, 85%, 58%, 0.25);
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+    animation: voice-pulse 1.2s infinite ease-in-out;
+}
+
+@keyframes voice-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
+    70% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+
 

@@ -198,7 +198,10 @@
                         </div>
 
                         <div class="terminal-input-bar">
-                            <input type="text" id="user-prompt-input" placeholder="Ask TVS Orchestrator (e.g., 'Evaluate supply chain disruption at Hosur plant and KYC compliance for dealer network')..." onkeypress="handleKeyPress(event)" />
+                            <input type="text" id="user-prompt-input" placeholder="Ask TVS Orchestrator or click mic for Gemini Live voice input..." onkeypress="handleKeyPress(event)" />
+                            <button id="btn-voice-input" class="btn-voice" onclick="toggleVoiceRecording()" title="Speak to Gemini Live API">
+                                <i class="fa-solid fa-microphone"></i>
+                            </button>
                             <button id="btn-submit-prompt" onclick="submitUserPrompt()">
                                 <span>Execute</span>
                                 <i class="fa-solid fa-paper-plane"></i>

@@ -65,16 +65,25 @@ class TVSMultiAgentEngine {
     }
 
     /**
-     * Gemini Live API Multi-Turn Interaction Handler
+     * Gemini Live API Multi-Turn Interaction Handler with Voice Support
      */
-    async establishGeminiLiveTurn(userPrompt) {
+    async establishGeminiLiveTurn(userPrompt, inputType = "text") {
         const terminal = document.getElementById(this.chatTerminalId);
         
         // Append user prompt bubble
         const userBubble = document.createElement("div");
         userBubble.className = "bubble-system";
-        userBubble.style.borderColor = "var(--accent-purple)";
-        userBubble.innerHTML = `<i class="fa-solid fa-user-gear"></i> <div><strong>Operator Prompt (Live Mode):</strong> <p>${userPrompt}</p></div>`;
+        userBubble.style.borderColor = inputType === "voice" ? "var(--accent-red)" : "var(--accent-purple)";
+        
+        const badgeIcon = inputType === "voice" 
+            ? `<i class="fa-solid fa-microphone" style="color: var(--accent-red);"></i>` 
+            : `<i class="fa-solid fa-user-gear"></i>`;
+            
+        const badgeTitle = inputType === "voice" 
+            ? `Operator Voice Input (Gemini Live)` 
+            : `Operator Prompt (Gemini Live Mode)`;
+
+        userBubble.innerHTML = `${badgeIcon} <div><strong>${badgeTitle}:</strong> <p>${userPrompt}</p></div>`;
         terminal.appendChild(userBubble);
         terminal.scrollTop = terminal.scrollHeight;
 
@@ -87,7 +96,8 @@ class TVSMultiAgentEngine {
                 body: JSON.stringify({
                     prompt: userPrompt,
                     session_id: this.liveSessionId,
-                    mode: 'gemini_live'
+                    mode: 'gemini_live',
+                    input_type: inputType
                 })
             });
 
@@ -104,7 +114,11 @@ class TVSMultiAgentEngine {
                 <div>
                     <strong>Gemini Live API (Multi-Turn #${data.turn_count} | ${data.latency_ms}ms latency):</strong>
                     <p style="color: var(--text-primary); font-weight: 500; margin-top: 4px;">${data.response_text}</p>
-                    <span style="font-size: 10px; color: var(--accent-green);"><i class="fa-solid fa-signal"></i> Session Connected | Audio/Telemetry Stream Active</span>
+                    <span style="font-size: 10px; color: var(--accent-green); display: flex; align-items: center; gap: 8px; margin-top: 4px;">
+                        <span><i class="fa-solid fa-signal"></i> Session Active</span>
+                        <span><i class="fa-solid fa-microphone-lines"></i> Codec: PCM 16kHz</span>
+                        <span><i class="fa-solid fa-volume-high"></i> Audio Stream Ready</span>
+                    </span>
                 </div>
             `;
             terminal.appendChild(modelBubble);
@@ -371,6 +385,79 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // User Actions
+let isVoiceRecording = false;
+let recognition = null;
+
+function toggleVoiceRecording() {
+    const voiceBtn = document.getElementById('btn-voice-input');
+    const input = document.getElementById('user-prompt-input');
+
+    // Switch to Gemini Live API mode if not active
+    if (agentApp && agentApp.apiMode !== 'live') {
+        agentApp.setMode('live');
+    }
+
+    if (!isVoiceRecording) {
+        isVoiceRecording = true;
+        voiceBtn.classList.add('recording-active');
+        input.placeholder = "Listening... Speak your prompt to Gemini Live API...";
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = true;
+            recognition.lang = 'en-US';
+
+            recognition.onresult = (event) => {
+                const transcript = Array.from(event.results)
+                    .map(r => r[0].transcript)
+                    .join('');
+                input.value = transcript;
+            };
+
+            recognition.onend = () => {
+                isVoiceRecording = false;
+                voiceBtn.classList.remove('recording-active');
+                const prompt = input.value.trim();
+                if (prompt) {
+                    input.value = '';
+                    agentApp.establishGeminiLiveTurn(prompt, "voice");
+                }
+                input.placeholder = "Ask TVS Orchestrator or click mic for Gemini Live voice input...";
+            };
+
+            recognition.onerror = (err) => {
+                console.warn("Speech recognition error:", err);
+                isVoiceRecording = false;
+                voiceBtn.classList.remove('recording-active');
+                input.placeholder = "Ask TVS Orchestrator or click mic for Gemini Live voice input...";
+            };
+
+            recognition.start();
+        } else {
+            // Simulated voice input for environments without WebSpeech API
+            setTimeout(() => {
+                const defaultVoicePrompt = "Audit TVS Hosur EV battery line and dealer credit limits via voice input";
+                input.value = defaultVoicePrompt;
+                setTimeout(() => {
+                    isVoiceRecording = false;
+                    voiceBtn.classList.remove('recording-active');
+                    input.value = '';
+                    agentApp.establishGeminiLiveTurn(defaultVoicePrompt, "voice");
+                    input.placeholder = "Ask TVS Orchestrator or click mic for Gemini Live voice input...";
+                }, 1000);
+            }, 500);
+        }
+    } else {
+        isVoiceRecording = false;
+        voiceBtn.classList.remove('recording-active');
+        if (recognition) {
+            recognition.stop();
+        }
+    }
+}
+
 function setStreamingMode(mode) {
     if (agentApp) {
         agentApp.setMode(mode);

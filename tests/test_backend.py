@@ -86,3 +86,18 @@ def test_gemini_live_api_endpoint(test_client):
     assert data["mode"] == "gemini_live"
     assert "live_stream_status" in data
     assert "response_text" in data
+
+def test_gemini_live_voice_input(test_client):
+    """Verifies voice input processing in Gemini Live API endpoint."""
+    payload = {
+        "prompt": "Evaluate Hosur EV battery line disruption via voice input",
+        "session_id": "voice-test-001",
+        "mode": "gemini_live",
+        "input_type": "voice"
+    }
+    response = test_client.post('/api/chat/live', json=payload)
+    assert response.status_code == 200
+    data = response.get_json()
+    assert data["input_type"] == "voice"
+    assert data["audio_stream_ready"] is True
+    assert "voice_telemetry" in data
