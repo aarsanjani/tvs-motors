@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TVS Motors Enterprise Agentic Platform - Multi-Agent Supply Chain & KYC Intelligence Dashboard powered by Google Cloud Agentic Stack.">
+    <title>TVS Motors | Multi-Agent Control Tower & KYC Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="main-sidebar">
+            <div class="brand-header">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-motorcycle logo-icon"></i>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">TVS MOTORS</span>
+                    <span class="brand-subtitle">AGENTIC CONTROL TOWER</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu" id="nav-menu">
+                <button class="nav-item active" id="nav-control-tower" onclick="switchMainTab('control-tower')">
+                    <i class="fa-solid fa-shield-halved nav-icon"></i>
+                    <span>Control Tower & Live Stream</span>
+                </button>
+                <button class="nav-item" id="nav-supply-chain" onclick="switchMainTab('supply-chain')">
+                    <i class="fa-solid fa-truck-ramp-box nav-icon"></i>
+                    <span>Supply Chain Intelligence</span>
+                </button>
+                <button class="nav-item" id="nav-kyc" onclick="switchMainTab('kyc-dealers')">
+                    <i class="fa-solid fa-id-card-clip nav-icon"></i>
+                    <span>KYC & Dealer Network 360</span>
+                </button>
+                <button class="nav-item" id="nav-reimagination" onclick="switchMainTab('reimagination')">
+                    <i class="fa-solid fa-wand-magic-sparkles nav-icon"></i>
+                    <span>Reimagined Process Matrix</span>
+                </button>
+                <button class="nav-item" id="nav-autonomy" onclick="switchMainTab('autonomy')">
+                    <i class="fa-solid fa-diagram-project nav-icon"></i>
+                    <span>Path to Autonomy</span>
+                </button>
+            </nav>
+
+            <!-- Agent Mesh Topology Sidebar Widget -->
+            <div class="topology-widget" id="topology-widget">
+                <div class="widget-header">
+                    <i class="fa-solid fa-network-wired"></i>
+                    <span>AGENT MESH TOPOLOGY</span>
+                </div>
+                <div class="mesh-nodes-list" id="mesh-nodes-list">
+                    <div class="mesh-node active" id="node-orchestrator">
+                        <span class="node-indicator"></span>
+                        <div class="node-info">
+                            <span class="node-name">TVS Lead Orchestrator</span>
+                            <span class="node-role">Fractal CoT Synthesizer</span>
+                        </div>
+                    </div>
+                    <div class="mesh-node" id="node-supply_chain_agent">
+                        <span class="node-indicator"></span>
+                        <div class="node-info">
+                            <span class="node-name">Supply Chain Agent</span>
+                            <span class="node-role">Hosur & HTS Risk Audit</span>
+                        </div>
+                    </div>
+                    <div class="mesh-node" id="node-kyc_agent">
+                        <span class="node-indicator"></span>
+                        <div class="node-info">
+                            <span class="node-name">KYC & Dealer Agent</span>
+                            <span class="node-role">AML & Credit Intelligence</span>
+                        </div>
+                    </div>
+                    <div class="mesh-node" id="node-process_reimagination_agent">
+                        <span class="node-indicator"></span>
+                        <div class="node-info">
+                            <span class="node-name">Process Reimagination</span>
+                            <span class="node-role">Agentic Process Shift</span>
+                        </div>
+                    </div>
+                    <div class="mesh-node" id="node-autonomous_roadmap_agent">
+                        <span class="node-indicator"></span>
+                        <div class="node-info">
+                            <span class="node-name">Autonomy Roadmap</span>
+                            <span class="node-role">Level 1-3 Policy Engine</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="stack-badge">
+                    <i class="fa-brands fa-google"></i>
+                    <span>Google Agentic Stack (ADK)</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content View -->
+        <main class="main-content">
+            <!-- Header Bar -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title" id="page-title">Enterprise Control Tower & Live Agent Stream</h1>
+                    <p class="page-subtitle" id="page-subtitle">Real-time Multi-Agent Telemetry, Supply Chain Optimization, and KYC Intelligence</p>
+                </div>
+                <div class="header-right">
+                    <div class="status-chip active">
+                        <span class="pulse-dot"></span>
+                        <span>AGENT MESH ONLINE</span>
+                    </div>
+                    <div class="user-profile">
+                        <i class="fa-solid fa-user-gear"></i>
+                        <span>Executive Operator</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Metrics Quick Bar -->
+            <section class="kpi-grid" id="kpi-grid">
+                <div class="kpi-card glass">
+                    <div class="kpi-icon blue"><i class="fa-solid fa-shield-cat"></i></div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Global Risk Index</span>
+                        <span class="kpi-value" id="kpi-risk-index">18.4%</span>
+                        <span class="kpi-trend positive"><i class="fa-solid fa-arrow-down"></i> -2.1% Low Risk</span>
+                    </div>
+                </div>
+                <div class="kpi-card glass">
+                    <div class="kpi-icon green"><i class="fa-solid fa-industry"></i></div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Hosur & Mysuru Capacity</span>
+                        <span class="kpi-value" id="kpi-capacity">94.2%</span>
+                        <span class="kpi-trend positive"><i class="fa-solid fa-check"></i> Operational</span>
+                    </div>
+                </div>
+                <div class="kpi-card glass">
+                    <div class="kpi-icon purple"><i class="fa-solid fa-store"></i></div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Dealers KYC Verified</span>
+                        <span class="kpi-value" id="kpi-dealers">4,250</span>
+                        <span class="kpi-trend positive"><i class="fa-solid fa-shield-check"></i> 99.1% Compliant</span>
+                    </div>
+                </div>
+                <div class="kpi-card glass">
+                    <div class="kpi-icon gold"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Agentic Cycle Gain</span>
+                        <span class="kpi-value" id="kpi-cycle">82.1%</span>
+                        <span class="kpi-trend positive"><i class="fa-solid fa-gauge-high"></i> 2.5 Hrs vs 14 Days</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab View 1: Control Tower & Live Stream -->
+            <div class="view-panel active" id="view-control-tower">
+                <div class="panel-split">
+                    <!-- Interactive Query & Live Execution Terminal -->
+                    <div class="terminal-card glass">
+                        <div class="card-header">
+                            <div class="header-title">
+                                <i class="fa-solid fa-terminal"></i>
+                                <span>Multi-Agent Prompt Command Console</span>
+                            </div>
+                            <div class="quick-prompts">
+                                <button class="btn-chip" onclick="executePresetPrompt('supply_chain')">Supply Chain Scan</button>
+                                <button class="btn-chip" onclick="executePresetPrompt('kyc')">KYC Dealer Audit</button>
+                                <button class="btn-chip" onclick="executePresetPrompt('autonomy')">Autonomy Roadmap</button>
+                            </div>
+                        </div>
+
+                        <div class="chat-terminal" id="chat-terminal">
+                            <div class="system-welcome-message bubble-system">
+                                <i class="fa-solid fa-robot"></i>
+                                <div>
+                                    <strong>TVS Lead Orchestrator Initialized:</strong>
+                                    <p>Ready to process enterprise intent. Submit a query to trigger real-time multi-agent handoffs, FCoT reasoning, and dynamic component rendering.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="terminal-input-bar">
+                            <input type="text" id="user-prompt-input" placeholder="Ask TVS Orchestrator (e.g., 'Evaluate supply chain disruption at Hosur plant and KYC compliance for dealer network')..." onkeypress="handleKeyPress(event)" />
+                            <button id="btn-submit-prompt" onclick="submitUserPrompt()">
+                                <span>Execute</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Topology Map & Trace Monitor -->
+                    <div class="topology-panel-card glass">
+                        <div class="card-header">
+                            <div class="header-title">
+                                <i class="fa-solid fa-diagram-project"></i>
+                                <span>Active Execution Graph & Dynamic Component Dock</span>
+                            </div>
+                        </div>
+
+                        <div class="live-topology-graph-container" id="live-topology-graph-container">
+                            <div class="topology-placeholder" id="topology-placeholder">
+                                <i class="fa-solid fa-circle-nodes pulse-icon"></i>
+                                <p>Awaiting multi-agent sequence initiation...</p>
+                            </div>
+                        </div>
+
+                        <div class="dynamic-widget-dock" id="dynamic-widget-dock">
+                            <!-- Schema-driven components render here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab View 2: Supply Chain Intelligence -->
+            <div class="view-panel" id="view-supply-chain">
+                <div class="glass-card full-width">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-truck-ramp-box"></i> TVS Supply Chain Control Tower & Risk Intelligence</h2>
+                    </div>
+                    <div class="sc-grid">
+                        <div class="sc-card">
+                            <h3>Hosur Plant Line 1 & 2</h3>
+                            <p class="sc-stat">Apache RTR & Raider 125 Assembly</p>
+                            <div class="progress-bar"><div class="progress-fill green" style="width: 96%"></div></div>
+                            <p class="sc-footer">Status: Optimal | Local Sourcing: 92%</p>
+                        </div>
+                        <div class="sc-card">
+                            <h3>Mysuru EV Assembly</h3>
+                            <p class="sc-stat">iQube Electric S & ST Battery Integration</p>
+                            <div class="progress-bar"><div class="progress-fill orange" style="width: 88%"></div></div>
+                            <p class="sc-footer">Status: Monitored | Cell Buffer: 24 Days</p>
+                        </div>
+                        <div class="sc-card">
+                            <h3>Nalagarh 3W Facility</h3>
+                            <p class="sc-stat">King Deluxe 3-Wheeler & Export Models</p>
+                            <div class="progress-bar"><div class="progress-fill green" style="width: 94%"></div></div>
+                            <p class="sc-footer">Status: Optimal | Direct Export Ready</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab View 3: KYC & Dealer Network 360 -->
+            <div class="view-panel" id="view-kyc-dealers">
+                <div class="glass-card full-width">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-id-card-clip"></i> TVS Know Your Customer (KYC) & Dealer Risk Intelligence</h2>
+                    </div>
+                    <div class="table-container">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Dealer / Entity Name</th>
+                                    <th>Region / City</th>
+                                    <th>KYC Status</th>
+                                    <th>AML Risk Level</th>
+                                    <th>Credit Limit (INR)</th>
+                                    <th>Automated Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Apex Motors TVS</strong></td>
+                                    <td>Bengaluru, KA</td>
+                                    <td><span class="badge green"><i class="fa-solid fa-circle-check"></i> Verified</span></td>
+                                    <td>Low (0.02)</td>
+                                    <td>₹2,50,00,000</td>
+                                    <td>Auto-Approved Credit Renewal</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Metro Mobility TVS</strong></td>
+                                    <td>Chennai, TN</td>
+                                    <td><span class="badge green"><i class="fa-solid fa-circle-check"></i> Verified</span></td>
+                                    <td>Low (0.05)</td>
+                                    <td>₹1,80,00,000</td>
+                                    <td>Auto-Approved Credit Renewal</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Deccan Auto Ventures</strong></td>
+                                    <td>Hyderabad, TS</td>
+                                    <td><span class="badge orange"><i class="fa-solid fa-triangle-exclamation"></i> Flagged</span></td>
+                                    <td>Medium (0.42)</td>
+                                    <td>₹75,00,000</td>
+                                    <td>Secondary Agent Review Triggered</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Northern Wheels TVS</strong></td>
+                                    <td>Delhi NCR</td>
+                                    <td><span class="badge green"><i class="fa-solid fa-circle-check"></i> Verified</span></td>
+                                    <td>Low (0.01)</td>
+                                    <td>₹3,10,00,000</td>
+                                    <td>Auto-Approved Credit Renewal</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab View 4: Reimagined Process Matrix -->
+            <div class="view-panel" id="view-reimagination">
+                <div class="glass-card full-width">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-wand-magic-sparkles"></i> Reimagining TVS Processes in the Age of Agentic AI</h2>
+                    </div>
+                    <div class="process-comparison-grid">
+                        <div class="process-box legacy">
+                            <h3><i class="fa-solid fa-clock-rotate-left"></i> Legacy Manual Process</h3>
+                            <ul>
+                                <li>Manual supplier onboarding forms (7-14 business days)</li>
+                                <li>Human verification of HTS tariff exclusions & customs codes</li>
+                                <li>Batch credit underwriting for dealer inventory financing</li>
+                                <li>Paper-based warranty claim anomaly checking</li>
+                            </ul>
+                        </div>
+                        <div class="process-arrow">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                        <div class="process-box agentic">
+                            <h3><i class="fa-solid fa-bolt"></i> Reimagined Multi-Agent Pipeline</h3>
+                            <ul>
+                                <li>Instant autonomous KYC & AML verification (< 3 mins)</li>
+                                <li>Real-time automated HTS tariff impact scanning & FTZ routing</li>
+                                <li>Continuous risk-adjusted credit limit updates via agent mesh</li>
+                                <li>Self-healing automated warranty audit with zero-delay settlement</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab View 5: Path to Autonomous Agents -->
+            <div class="view-panel" id="view-autonomy">
+                <div class="glass-card full-width">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-diagram-project"></i> TVS Motors Path to Autonomous Agents</h2>
+                    </div>
+                    <div class="roadmap-stepper">
+                        <div class="step-card completed">
+                            <div class="step-badge">Level 1</div>
+                            <h3>Assistive Copilots</h3>
+                            <p>Interactive AI assistance for supply chain analysts and dealer managers. High human dependency.</p>
+                            <span class="step-status"><i class="fa-solid fa-circle-check"></i> Achieved</span>
+                        </div>
+                        <div class="step-card active">
+                            <div class="step-badge">Level 2</div>
+                            <h3>Semi-Autonomous Mesh</h3>
+                            <p>Multi-agent delegation with Human-on-the-Loop review for critical thresholds. Autonomous execution for low-risk actions.</p>
+                            <span class="step-status"><i class="fa-solid fa-spinner fa-spin"></i> Active (Current State)</span>
+                        </div>
+                        <div class="step-card upcoming">
+                            <div class="step-badge">Level 3</div>
+                            <h3>Fully Autonomous Self-Healing Mesh</h3>
+                            <p>Closed-loop agent mesh with Vertex AI Policy Enforcement, automatic contract renegotiation, and self-healing supply chains.</p>
+                            <span class="step-status"><i class="fa-solid fa-clock"></i> Target: Q4 2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Application Script -->
+    <script src="/js/app.js"></script>
+</body>
+</html>
