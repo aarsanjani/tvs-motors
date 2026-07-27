@@ -71,3 +71,18 @@ def test_tvs_dashboard_metrics_endpoint(test_client):
     # Verify Intent-Based Business Recomposition fields
     assert "intent_clusters" in data["process_reimagination"]
     assert len(data["process_reimagination"]["intent_clusters"]) >= 3
+
+def test_gemini_live_api_endpoint(test_client):
+    """Verifies Gemini Live API multi-turn chat endpoint."""
+    payload = {
+        "prompt": "Hello TVS Lead Orchestrator, initialize multi-turn session",
+        "session_id": "live-test-001",
+        "mode": "gemini_live"
+    }
+    response = test_client.post('/api/chat/live', json=payload)
+    assert response.status_code == 200
+    data = response.get_json()
+    assert "session_id" in data
+    assert data["mode"] == "gemini_live"
+    assert "live_stream_status" in data
+    assert "response_text" in data

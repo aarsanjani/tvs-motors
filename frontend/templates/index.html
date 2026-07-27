@@ -168,7 +168,17 @@
                         <div class="card-header">
                             <div class="header-title">
                                 <i class="fa-solid fa-terminal"></i>
-                                <span>Multi-Agent Prompt Command Console</span>
+                                <span>Multi-Agent Command Console</span>
+                            </div>
+                            <!-- Mode Selector Toggle -->
+                            <div class="mode-selector-bar">
+                                <span class="mode-label">API Mode:</span>
+                                <button class="mode-btn active" id="mode-btn-sse" onclick="setStreamingMode('sse')">
+                                    <i class="fa-solid fa-bars-staggered"></i> SSE Telemetry
+                                </button>
+                                <button class="mode-btn" id="mode-btn-live" onclick="setStreamingMode('live')">
+                                    <i class="fa-solid fa-bolt"></i> ⚡ Gemini Live API
+                                </button>
                             </div>
                             <div class="quick-prompts">
                                 <button class="btn-chip" onclick="executePresetPrompt('supply_chain')">Supply Chain Scan</button>

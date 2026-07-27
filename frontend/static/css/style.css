@@ -989,3 +989,48 @@ body {
     gap: 6px;
 }
 
+/* API Mode Selector Toggle */
+.mode-selector-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: hsla(222, 24%, 9%, 0.8);
+    border: 1px solid var(--border-glass);
+    border-radius: 20px;
+    padding: 3px 8px;
+}
+
+.mode-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+.mode-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.mode-btn:hover {
+    color: var(--text-primary);
+}
+
+.mode-btn.active {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    border-color: var(--accent-blue);
+    color: #fff;
+    box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
+}
+
+

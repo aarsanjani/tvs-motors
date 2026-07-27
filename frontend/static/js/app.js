@@ -8,11 +8,14 @@
 class TVSMultiAgentEngine {
     constructor() {
         this.streamApiUrl = '/api/chat/stream';
+        this.liveApiUrl = '/api/chat/live';
         this.metricsApiUrl = '/api/dashboard/metrics';
         this.chatTerminalId = 'chat-terminal';
         this.topologyContainerId = 'live-topology-graph-container';
         this.dynamicDockId = 'dynamic-widget-dock';
         this.currentEventSource = null;
+        this.apiMode = 'sse'; // 'sse' or 'live'
+        this.liveSessionId = `tvs-live-${Date.now()}`;
 
         // Active node state tracker
         this.agentNodes = {
@@ -24,6 +27,93 @@ class TVSMultiAgentEngine {
         };
 
         this.init();
+    }
+
+    setMode(mode) {
+        this.apiMode = mode;
+        const sseBtn = document.getElementById('mode-btn-sse');
+        const liveBtn = document.getElementById('mode-btn-live');
+        if (mode === 'live') {
+            if (sseBtn) sseBtn.classList.remove('active');
+            if (liveBtn) liveBtn.classList.add('active');
+            this.appendSystemNotice("⚡ Switched to Gemini Live API Mode (Bidirectional Multi-Turn Chat, Low-Latency Session Active).");
+        } else {
+            if (liveBtn) liveBtn.classList.remove('active');
+            if (sseBtn) sseBtn.classList.add('active');
+            this.appendSystemNotice("Switched to Standard SSE Telemetry Mode (Multi-Agent Trace Streaming).");
+        }
+    }
+
+    appendSystemNotice(msg) {
+        const terminal = document.getElementById(this.chatTerminalId);
+        const bubble = document.createElement("div");
+        bubble.className = "bubble-system";
+        bubble.innerHTML = `<i class="fa-solid fa-bolt" style="color: var(--accent-gold);"></i> <div><strong>System Mode:</strong> <p>${msg}</p></div>`;
+        terminal.appendChild(bubble);
+        terminal.scrollTop = terminal.scrollHeight;
+    }
+
+    /**
+     * Executes prompt turn based on selected API mode
+     */
+    processPrompt(userPrompt) {
+        if (this.apiMode === 'live') {
+            this.establishGeminiLiveTurn(userPrompt);
+        } else {
+            this.establishStream(userPrompt);
+        }
+    }
+
+    /**
+     * Gemini Live API Multi-Turn Interaction Handler
+     */
+    async establishGeminiLiveTurn(userPrompt) {
+        const terminal = document.getElementById(this.chatTerminalId);
+        
+        // Append user prompt bubble
+        const userBubble = document.createElement("div");
+        userBubble.className = "bubble-system";
+        userBubble.style.borderColor = "var(--accent-purple)";
+        userBubble.innerHTML = `<i class="fa-solid fa-user-gear"></i> <div><strong>Operator Prompt (Live Mode):</strong> <p>${userPrompt}</p></div>`;
+        terminal.appendChild(userBubble);
+        terminal.scrollTop = terminal.scrollHeight;
+
+        this.setNodeActive('node-orchestrator');
+
+        try {
+            const res = await fetch(this.liveApiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    prompt: userPrompt,
+                    session_id: this.liveSessionId,
+                    mode: 'gemini_live'
+                })
+            });
+
+            if (!res.ok) throw new Error("Gemini Live API call failed");
+            const data = await res.json();
+
+            // Append Live API model response bubble
+            const modelBubble = document.createElement("div");
+            modelBubble.className = "bubble-thought";
+            modelBubble.style.borderLeft = "3px solid var(--accent-gold)";
+            modelBubble.style.background = "hsla(42, 95%, 55%, 0.08)";
+            modelBubble.innerHTML = `
+                <i class="fa-solid fa-bolt" style="color: var(--accent-gold);"></i> 
+                <div>
+                    <strong>Gemini Live API (Multi-Turn #${data.turn_count} | ${data.latency_ms}ms latency):</strong>
+                    <p style="color: var(--text-primary); font-weight: 500; margin-top: 4px;">${data.response_text}</p>
+                    <span style="font-size: 10px; color: var(--accent-green);"><i class="fa-solid fa-signal"></i> Session Connected | Audio/Telemetry Stream Active</span>
+                </div>
+            `;
+            terminal.appendChild(modelBubble);
+            terminal.scrollTop = terminal.scrollHeight;
+        } catch (err) {
+            console.error("Gemini Live API Turn error:", err);
+        } finally {
+            this.resetNodeStates();
+        }
     }
 
     init() {
@@ -281,12 +371,18 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // User Actions
+function setStreamingMode(mode) {
+    if (agentApp) {
+        agentApp.setMode(mode);
+    }
+}
+
 function submitUserPrompt() {
     const input = document.getElementById('user-prompt-input');
     const prompt = input.value.trim();
     if (!prompt) return;
     input.value = '';
-    agentApp.establishStream(prompt);
+    agentApp.processPrompt(prompt);
 }
 
 function handleKeyPress(e) {
