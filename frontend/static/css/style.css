@@ -831,3 +831,161 @@ body {
 .completed .step-status { color: var(--accent-green); }
 .active .step-status { color: var(--accent-gold); }
 .upcoming .step-status { color: var(--text-muted); }
+
+/* ==========================================================================
+   INTENT-BASED BUSINESS RECOMPOSITION STYLES
+   ========================================================================== */
+.intent-cluster-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.intent-card {
+    background: hsla(222, 24%, 11%, 0.75);
+    border: 1px solid var(--border-glass);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.intent-card:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-2px);
+}
+
+.intent-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.intent-tag {
+    font-family: var(--font-heading);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--accent-blue);
+    background: hsla(217, 91%, 60%, 0.15);
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid hsla(217, 91%, 60%, 0.3);
+}
+
+.autonomy-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.autonomy-badge.level-2 {
+    background: hsla(42, 95%, 55%, 0.15);
+    color: var(--accent-gold);
+    border: 1px solid hsla(42, 95%, 55%, 0.3);
+}
+
+.autonomy-badge.level-3 {
+    background: hsla(150, 80%, 42%, 0.15);
+    color: var(--accent-green);
+    border: 1px solid hsla(150, 80%, 42%, 0.3);
+}
+
+.intent-card h3 {
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.intent-desc {
+    font-size: 12.5px;
+    color: var(--text-muted);
+}
+
+/* Clustered Workflow Steps Flow */
+.clustered-steps-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: hsla(222, 24%, 9%, 0.6);
+    border: 1px solid var(--border-glass);
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+
+.cluster-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.step-flow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.step-pill {
+    background: hsla(220, 100%, 100%, 0.05);
+    border: 1px solid var(--border-glass);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.step-pill.highlight {
+    background: hsla(190, 90%, 50%, 0.15);
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+    font-weight: 600;
+}
+
+.step-arrow {
+    font-size: 10px;
+    color: var(--accent-blue);
+}
+
+/* Assigned Agentic Workforce */
+.workforce-allocation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border-glass);
+    padding-top: 10px;
+}
+
+.workforce-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.agent-chips {
+    display: flex;
+    gap: 8px;
+}
+
+.agent-chip {
+    background: hsla(265, 85%, 66%, 0.12);
+    border: 1px solid hsla(265, 85%, 66%, 0.3);
+    border-radius: 14px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent-purple);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+

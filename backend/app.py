@@ -315,7 +315,30 @@ def dashboard_metrics_telemetry() -> Response:
             "processes_transformed": 14,
             "avg_cycle_reduction_pct": 82.1,
             "manual_touchpoints_eliminated": 145,
-            "cost_saving_estimate_usd": "$4.2M"
+            "cost_saving_estimate_usd": "$4.2M",
+            "intent_clusters": [
+                {
+                    "intent_name": "Autonomous Dealer Onboarding & Credit Line Provisioning",
+                    "intent_id": "INTENT-01",
+                    "clustered_steps": ["Identity Verification", "AML Screening", "Credit Underwriting", "Agreement Signing", "ERP Account Creation"],
+                    "agentic_workforce": ["kyc_agent", "credit_underwriter_bot"],
+                    "autonomy_level": "Level 2 (Semi-Autonomous)"
+                },
+                {
+                    "intent_name": "Predictive Supply Chain Resiliency & Tariff Hedging",
+                    "intent_id": "INTENT-02",
+                    "clustered_steps": ["HTS Tariff Scanning", "Bottleneck Detection", "Alternate Tier-2 Sourcing", "FTZ Routing", "PO Auto-Rebalance"],
+                    "agentic_workforce": ["supply_chain_agent", "logistics_router_bot"],
+                    "autonomy_level": "Level 2 (Semi-Autonomous)"
+                },
+                {
+                    "intent_name": "Zero-Delay Self-Healing Warranty Settlement",
+                    "intent_id": "INTENT-03",
+                    "clustered_steps": ["Telemetry Claim Ingestion", "Anomaly Audit", "Parts Validation", "Dealer Credit Memo Issue", "Settlement Sync"],
+                    "agentic_workforce": ["warranty_agent", "fraud_safeguard_bot"],
+                    "autonomy_level": "Level 3 (Fully Autonomous)"
+                }
+            ]
         },
         "autonomous_roadmap": {
             "current_autonomy_level": "Level 2 (Semi-Autonomous)",

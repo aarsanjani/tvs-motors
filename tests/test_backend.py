@@ -67,3 +67,7 @@ def test_tvs_dashboard_metrics_endpoint(test_client):
     # Verify KYC dealer fields
     assert "total_dealers_onboarded" in data["kyc_dealers"]
     assert "high_risk_flagged" in data["kyc_dealers"]
+
+    # Verify Intent-Based Business Recomposition fields
+    assert "intent_clusters" in data["process_reimagination"]
+    assert len(data["process_reimagination"]["intent_clusters"]) >= 3
