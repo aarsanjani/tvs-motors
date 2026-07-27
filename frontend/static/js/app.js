@@ -517,7 +517,8 @@ function switchMainTab(tabId) {
         'supply-chain': ['TVS Supply Chain Intelligence', 'Hosur, Mysuru & Nalagarh Assembly Plant Telemetry & Global Risk Scanner'],
         'kyc-dealers': ['TVS KYC & Dealer Network 360', 'Automated Dealer Credit Underwriting & AML Compliance Dashboard'],
         'reimagination': ['Reimagined Process Matrix', 'Transforming Legacy Manual Processes into Self-Healing Multi-Agent Pipelines'],
-        'autonomy': ['Path to Autonomous Agents Roadmap', 'Level 1 Assistive Copilots -> Level 2 Semi-Autonomous -> Level 3 Autonomous Mesh']
+        'autonomy': ['Path to Autonomous Agents Roadmap', 'Level 1 Assistive Copilots -> Level 2 Semi-Autonomous -> Level 3 Autonomous Mesh'],
+        'npd': ['TVS New Product Development (NPD) Studio', 'Strategy & Ideation, Concept Screening, Business Analysis, Prototyping, and Commercial Launch Scope']
     };
 
     if (titles[tabId]) {

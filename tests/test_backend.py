@@ -101,3 +101,16 @@ def test_gemini_live_voice_input(test_client):
     assert data["input_type"] == "voice"
     assert data["audio_stream_ready"] is True
     assert "voice_telemetry" in data
+
+def test_npd_template_endpoint(test_client):
+    """Verifies TVS Motors New Product Development (NPD) template endpoint."""
+    response = test_client.get('/api/npd/template')
+    assert response.status_code == 200
+    data = response.get_json()
+    assert "product_name" in data
+    assert "sections" in data
+    assert "strategy_ideation" in data["sections"]
+    assert "screening_concept_testing" in data["sections"]
+    assert "business_analysis" in data["sections"]
+    assert "prototyping_design" in data["sections"]
+    assert "test_marketing_launch" in data["sections"]

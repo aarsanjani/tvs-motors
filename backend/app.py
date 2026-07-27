@@ -380,6 +380,94 @@ def session_context_manager() -> Response:
         "ttl": 3600
     })
 
+@app.route('/api/npd/template', methods=['GET'])
+def npd_template_endpoint() -> Response:
+    """Provides structured New Product Development (NPD) template data for TVS Motors."""
+    return jsonify({
+        "product_name": "TVS iQube Apex Ultra-EV Motorcycle",
+        "project_code": "NPD-2026-EV9",
+        "lifecycle_stage": "Stage 4: Prototyping & Design",
+        "sections": {
+            "strategy_ideation": {
+                "title": "Strategy & Ideation",
+                "product_goals": "Develop high-performance dual-battery EV motorcycle targeting urban commuters with sub-3.2s 0-60 km/h acceleration and 180 km range.",
+                "brainstormed_ideas": [
+                    "Swappable Modular Battery Pack Architecture",
+                    "Regenerative Braking with Telemetry Feedback",
+                    "Integrated Smart Helmet Head-Up Display (HUD) Link",
+                    "Predictive AI Maintenance & Battery Health Monitor"
+                ],
+                "market_needs": [
+                    "Rising fuel costs driving 2-wheeler EV adoption across Tier-1 & Tier-2 cities",
+                    "Demand for premium fast-charging sports commuter models",
+                    "Government FAME-III subsidy compliance requirements"
+                ]
+            },
+            "screening_concept_testing": {
+                "title": "Screening & Concept Testing",
+                "swot_analysis": {
+                    "strengths": ["Robust TVS manufacturing scale across Hosur & Mysuru", "Deep dealer network distribution"],
+                    "weaknesses": ["Import reliance for high-density lithium cell procurement"],
+                    "opportunities": ["Expanding export market in ASEAN & Latin America"],
+                    "threats": ["Fluctuating rare-earth component tariffs & shipping delays"]
+                },
+                "feasibility_checklist": [
+                    {"item": "Customer Demand Score", "score": "92/100", "status": "Passed"},
+                    {"item": "Battery Density Feasibility", "score": "88/100", "status": "Passed"},
+                    {"item": "Local Supplier Sourcing Ratio", "score": "85/100", "status": "Passed"},
+                    {"item": "Regulatory & Safety Clearance", "score": "95/100", "status": "Passed"}
+                ]
+            },
+            "business_analysis": {
+                "title": "Business Analysis",
+                "cost_structure": {
+                    "raw_materials_bom_usd": 1250.00,
+                    "labor_assembly_cost_usd": 180.00,
+                    "overhead_logistics_usd": 70.00,
+                    "total_unit_cost_usd": 1500.00
+                },
+                "pricing_roi": {
+                    "target_msrp_usd": 2400.00,
+                    "gross_margin_pct": 37.5,
+                    "break_even_units": 15000,
+                    "projected_year1_units": 45000,
+                    "estimated_net_roi_pct": 142.0
+                }
+            },
+            "prototyping_design": {
+                "title": "Prototyping & Design",
+                "prototype_models": [
+                    {"name": "Digital Twin CAD Model v2.4", "type": "Digital", "status": "Completed"},
+                    {"name": "Thermal Battery Stress Model", "type": "Simulation", "status": "Passed"},
+                    {"name": "Alpha Prototype Vehicle (TVS-P1)", "type": "Physical", "status": "Track Testing"}
+                ],
+                "engineering_tasks": [
+                    {"task": "Chassis Frame Stress Test under 250kg load", "owner": "Structural Engineering Team", "status": "Completed"},
+                    {"task": "BMS Firmware Integration with ADK Agent Controller", "owner": "Embedded Systems Team", "status": "In Progress"},
+                    {"task": "Aerodynamic Wind Tunnel Calibration", "owner": "R&D Aerodynamics Team", "status": "Scheduled"}
+                ]
+            },
+            "test_marketing_launch": {
+                "title": "Test Marketing & Launch",
+                "promotional_campaigns": [
+                    "Exclusive VIP Teaser Reveal at India EV Expo 2026",
+                    "Influencer & Moto-Journalist Track Days at Hosur Test Track",
+                    "Early-Bird Digital Pre-Booking Campaign with Custom Helmet Badge"
+                ],
+                "distribution_channels": [
+                    "Direct-to-Consumer (D2C) Digital Pre-Booking Portal",
+                    "TVS Flagship EV Experience Hubs in Top 20 Metro Cities",
+                    "Expanded 4,250 TVS Authorized Dealer & Service Network"
+                ],
+                "commercial_launch_scope": {
+                    "wave_1_launch": "Bengaluru, Chennai, Hyderabad, Mumbai, Delhi NCR (Q3 2026)",
+                    "wave_2_launch": "Tier-2 Metro Hubs & Regional Centers (Q4 2026)",
+                    "wave_3_launch": "Global Export Markets - ASEAN & EU (Q1 2027)"
+                }
+            }
+        }
+    })
+
 @app.route('/api/dashboard/metrics', methods=['GET'])
 def dashboard_metrics_telemetry() -> Response:
     """Provides real-time JSON metrics for TVS Motors Control Tower."""

@@ -49,6 +49,10 @@
                     <i class="fa-solid fa-diagram-project nav-icon"></i>
                     <span>Path to Autonomy</span>
                 </button>
+                <button class="nav-item" id="nav-npd" onclick="switchMainTab('npd')">
+                    <i class="fa-solid fa-compass-drafting nav-icon"></i>
+                    <span>NPD Template & Strategy</span>
+                </button>
             </nav>
 
             <!-- Agent Mesh Topology Sidebar Widget -->
@@ -485,12 +489,169 @@
                             <p>Multi-agent delegation with Human-on-the-Loop review for critical thresholds. Autonomous execution for low-risk actions.</p>
                             <span class="step-status"><i class="fa-solid fa-spinner fa-spin"></i> Active (Current State)</span>
                         </div>
-                        <div class="step-card upcoming">
-                            <div class="step-badge">Level 3</div>
-                            <h3>Fully Autonomous Self-Healing Mesh</h3>
-                            <p>Closed-loop agent mesh with Vertex AI Policy Enforcement, automatic contract renegotiation, and self-healing supply chains.</p>
-                            <span class="step-status"><i class="fa-solid fa-clock"></i> Target: Q4 2026</span>
+            <!-- Tab View 6: New Product Development (NPD) Template Workspace -->
+            <div class="view-panel" id="view-npd">
+                <div class="glass-card full-width">
+                    <div class="card-header">
+                        <div>
+                            <h2><i class="fa-solid fa-compass-drafting"></i> TVS New Product Development (NPD) Studio</h2>
+                            <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Project: TVS iQube Apex Ultra-EV Motorcycle (Code: NPD-2026-EV9) | Lifecycle: Stage 4 - Prototyping & Design</p>
                         </div>
+                        <span class="badge green"><i class="fa-solid fa-square-check"></i> Feasibility Approved</span>
+                    </div>
+
+                    <!-- 5 Key NPD Template Sections Grid -->
+                    <div class="npd-sections-grid">
+                        
+                        <!-- Section 1: Strategy & Ideation -->
+                        <div class="npd-card glass">
+                            <div class="npd-card-header">
+                                <span class="section-num">01</span>
+                                <h3><i class="fa-solid fa-lightbulb"></i> Strategy & Ideation</h3>
+                            </div>
+                            <div class="npd-content-block">
+                                <span class="block-label">Product Goals:</span>
+                                <p class="block-text">Develop high-performance dual-battery EV motorcycle targeting urban commuters with sub-3.2s 0-60 km/h acceleration and 180 km range.</p>
+                            </div>
+                            <div class="npd-content-block">
+                                <span class="block-label">Brainstormed Ideas:</span>
+                                <ul class="npd-list">
+                                    <li><i class="fa-solid fa-check"></i> Swappable Modular Battery Pack Architecture</li>
+                                    <li><i class="fa-solid fa-check"></i> Regenerative Braking with Telemetry Feedback</li>
+                                    <li><i class="fa-solid fa-check"></i> Integrated Smart Helmet Head-Up Display (HUD) Link</li>
+                                    <li><i class="fa-solid fa-check"></i> Predictive AI Maintenance & Battery Health Monitor</li>
+                                </ul>
+                            </div>
+                            <div class="npd-content-block">
+                                <span class="block-label">Market Needs:</span>
+                                <ul class="npd-list muted">
+                                    <li>• Rising fuel costs driving 2-wheeler EV adoption across Metros</li>
+                                    <li>• Demand for premium fast-charging sports commuter models</li>
+                                    <li>• Government FAME-III subsidy & local manufacturing compliance</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Section 2: Screening & Concept Testing -->
+                        <div class="npd-card glass">
+                            <div class="npd-card-header">
+                                <span class="section-num">02</span>
+                                <h3><i class="fa-solid fa-filter-circle-dollar"></i> Screening & Concept Testing</h3>
+                            </div>
+                            <div class="swot-grid">
+                                <div class="swot-box s"><strong>Strengths:</strong> Hosur & Mysuru manufacturing scale; 4,250 dealer network.</div>
+                                <div class="swot-box w"><strong>Weaknesses:</strong> Import reliance for high-density lithium cell procurement.</div>
+                                <div class="swot-box o"><strong>Opportunities:</strong> Expanding export markets in ASEAN & Latin America.</div>
+                                <div class="swot-box t"><strong>Threats:</strong> Fluctuating rare-earth component tariffs & sea freight disruption.</div>
+                            </div>
+                            <div class="npd-content-block style-margin">
+                                <span class="block-label">Feasibility Checklist:</span>
+                                <div class="feasibility-tags">
+                                    <span class="feat-tag green">Customer Demand: 92/100</span>
+                                    <span class="feat-tag green">Battery Feasibility: 88/100</span>
+                                    <span class="feat-tag orange">Local Sourcing: 85/100</span>
+                                    <span class="feat-tag green">Safety Clearance: 95/100</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 3: Business Analysis -->
+                        <div class="npd-card glass">
+                            <div class="npd-card-header">
+                                <span class="section-num">03</span>
+                                <h3><i class="fa-solid fa-chart-line"></i> Business Analysis</h3>
+                            </div>
+                            <div class="cost-metrics-row">
+                                <div class="cost-box">
+                                    <span class="cost-lbl">BOM Raw Materials</span>
+                                    <span class="cost-val">$1,250</span>
+                                </div>
+                                <div class="cost-box">
+                                    <span class="cost-lbl">Labor & Assembly</span>
+                                    <span class="cost-val">$180</span>
+                                </div>
+                                <div class="cost-box">
+                                    <span class="cost-lbl">Total Unit Cost</span>
+                                    <span class="cost-val highlight">$1,500</span>
+                                </div>
+                            </div>
+                            <div class="cost-metrics-row">
+                                <div class="cost-box">
+                                    <span class="cost-lbl">Target MSRP</span>
+                                    <span class="cost-val green">$2,400</span>
+                                </div>
+                                <div class="cost-box">
+                                    <span class="cost-lbl">Gross Margin</span>
+                                    <span class="cost-val green">37.5%</span>
+                                </div>
+                                <div class="cost-box">
+                                    <span class="cost-lbl">Break-Even Units</span>
+                                    <span class="cost-val">15,000</span>
+                                </div>
+                            </div>
+                            <div class="roi-banner">
+                                <span>Projected Year 1 Sales: <strong>45,000 Units</strong> | Estimated Net ROI: <strong>142%</strong></span>
+                            </div>
+                        </div>
+
+                        <!-- Section 4: Prototyping & Design -->
+                        <div class="npd-card glass">
+                            <div class="npd-card-header">
+                                <span class="section-num">04</span>
+                                <h3><i class="fa-solid fa-cube"></i> Prototyping & Design</h3>
+                            </div>
+                            <div class="npd-content-block">
+                                <span class="block-label">Physical & Digital Models:</span>
+                                <div class="model-pills">
+                                    <span class="pill-item blue"><i class="fa-solid fa-laptop-code"></i> Digital Twin CAD v2.4 (Completed)</span>
+                                    <span class="pill-item purple"><i class="fa-solid fa-fire-flame-curved"></i> Thermal Stress Model (Passed)</span>
+                                    <span class="pill-item gold"><i class="fa-solid fa-motorcycle"></i> Alpha Vehicle TVS-P1 (Track Testing)</span>
+                                </div>
+                            </div>
+                            <div class="npd-content-block">
+                                <span class="block-label">Engineering Task Tracker:</span>
+                                <ul class="task-list">
+                                    <li><i class="fa-solid fa-circle-check green"></i> Chassis Frame Stress Test under 250kg load <em>(Structural Team)</em></li>
+                                    <li><i class="fa-solid fa-spinner fa-spin orange"></i> BMS Firmware Integration with ADK Agent <em>(Embedded Systems)</em></li>
+                                    <li><i class="fa-solid fa-clock muted"></i> Aerodynamic Wind Tunnel Calibration <em>(R&D Team)</em></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Section 5: Test Marketing & Launch -->
+                        <div class="npd-card glass span-full">
+                            <div class="npd-card-header">
+                                <span class="section-num">05</span>
+                                <h3><i class="fa-solid fa-rocket"></i> Test Marketing & Commercial Launch Scope</h3>
+                            </div>
+                            <div class="launch-triad-grid">
+                                <div class="launch-col">
+                                    <h4>Promotional Campaigns</h4>
+                                    <ul>
+                                        <li>Exclusive VIP Teaser Reveal at India EV Expo 2026</li>
+                                        <li>Influencer & Moto-Journalist Track Days at Hosur Test Track</li>
+                                        <li>Early-Bird Digital Pre-Booking with Custom Helmet Badge</li>
+                                    </ul>
+                                </div>
+                                <div class="launch-col">
+                                    <h4>Distribution Channels</h4>
+                                    <ul>
+                                        <li>Direct-to-Consumer (D2C) Digital Pre-Booking Portal</li>
+                                        <li>TVS Flagship EV Experience Hubs in Top 20 Metro Cities</li>
+                                        <li>Expanded 4,250 TVS Authorized Dealer Network</li>
+                                    </ul>
+                                </div>
+                                <div class="launch-col">
+                                    <h4>Commercial Release Scope</h4>
+                                    <div class="wave-stepper">
+                                        <div class="wave-item"><strong>Wave 1 (Q3 2026):</strong> Metro Hubs (Bengaluru, Chennai, Mumbai, Delhi)</div>
+                                        <div class="wave-item"><strong>Wave 2 (Q4 2026):</strong> Tier-2 Metro Hubs & Regional Centers</div>
+                                        <div class="wave-item"><strong>Wave 3 (Q1 2027):</strong> Global Export Markets (ASEAN & EU)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
