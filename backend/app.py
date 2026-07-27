@@ -525,17 +525,21 @@ def dashboard_metrics_telemetry() -> Response:
         }
     })
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+TEMPLATES_DIR = os.path.abspath(os.path.join(BASE_DIR, '../frontend/templates'))
+STATIC_DIR = os.path.abspath(os.path.join(BASE_DIR, '../frontend/static'))
+
 @app.route('/')
 def index_page():
     """Serves the main TVS Motors Agentic UI application."""
-    return send_from_directory('../frontend/templates', 'index.html')
+    return send_from_directory(TEMPLATES_DIR, 'index.html')
 
 @app.route('/<path:path>')
 def static_files(path):
     """Serves static assets."""
-    if os.path.exists(os.path.join('../frontend/templates', path)):
-        return send_from_directory('../frontend/templates', path)
-    return send_from_directory('../frontend/static', path)
+    if os.path.exists(os.path.join(TEMPLATES_DIR, path)):
+        return send_from_directory(TEMPLATES_DIR, path)
+    return send_from_directory(STATIC_DIR, path)
 
 
 if __name__ == '__main__':
