@@ -132,8 +132,17 @@ class TVSMultiAgentEngine {
 
     init() {
         this.fetchMetrics();
+        this.renderInitialTopologyGraph();
         // Periodically refresh telemetry KPI metrics
         setInterval(() => this.fetchMetrics(), 15000);
+    }
+
+    renderInitialTopologyGraph() {
+        this.updateTopologyGraph(
+            "TVS_Lead_Orchestrator",
+            "Specialist_Agent_Mesh",
+            "Active Execution Topology (Ready for prompt sequence or click 'Visualize Execution')"
+        );
     }
 
     /**
@@ -515,4 +524,8 @@ function switchMainTab(tabId) {
         document.getElementById('page-title').innerText = titles[tabId][0];
         document.getElementById('page-subtitle').innerText = titles[tabId][1];
     }
+}
+
+function triggerGraphVisualization() {
+    executePresetPrompt('supply_chain');
 }
